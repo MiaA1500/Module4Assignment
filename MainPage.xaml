@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp3.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="25">
+
+            <HorizontalStackLayout 
+                Spacing="20" 
+                HorizontalOptions="Center">
+
+                <Frame x:Name="MaleFrame"
+                    BorderColor="Transparent"
+                    CornerRadius="12"
+                    Padding="10">
+                    <Image x:Name="MaleImage"
+                        Source="male.png"
+                        WidthRequest="100"
+                        HeightRequest="100">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnMaleTapped" />
+                            </Image.GestureRecognizers>
+                     </Image>
+                 </Frame>
+
+                <Frame x:Name="FemaleFrame"
+                    BorderColor="Transparent"
+                    CornerRadius="12"
+                    Padding="10">
+                    <Image x:Name="FemaleImage"
+                        Source="female.png"
+                        WidthRequest="100"
+                        HeightRequest="100">
+                            <Image.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnFemaleTapped" />
+                            </Image.GestureRecognizers>
+                     </Image>
+                 </Frame>
+
+            </HorizontalStackLayout>
+
+
+            <Label x:Name="WeightLabel"
+                Text="Weight: 90 kg"
+                FontSize="18"
+                HorizontalOptions="Center" />
+            
+            <Slider Maximum="300" Minimum="0" Value="90"
+                ValueChanged="OnWeightValueChanged" />
+
+            <Label x:Name="HeightLabel"
+                Text="Height: 170 cm"
+                FontSize="18"
+                HorizontalOptions="Center" />
+            
+            <Slider Maximum="100" Minimum="0" Value="50"
+                ValueChanged="OnHeightValueChanged" />
+
+            <Button Text="Click to Calculate BMI!"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Clicked="OnButtonClicked" />
+
+            <Label x:Name="BmiResultLabel"
+                FontSize="22"
+                FontAttributes="Bold"
+                HorizontalOptions="Center"
+                TextColor="DarkBlue" />
+
+            <Label x:Name="BmiStatusLabel"
+                FontSize="18"
+                HorizontalOptions="Center" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
